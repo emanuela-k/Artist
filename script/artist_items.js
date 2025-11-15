@@ -91,7 +91,13 @@ function updateLocalStorage() {
     localStorage.setItem('items', JSON.stringify(nonBaseItems));
 }
 
-document.addEventListener('DOMContentLoaded', renderItems);
+document.addEventListener('DOMContentLoaded', () => {
+    renderItems();
+    // Update menu links with artistId
+    document.getElementById('homeLink').href = `artists_home.html?artistId=${selectedArtistId}`;
+    document.getElementById('itemsLink').href = `artist_items.html?artistId=${selectedArtistId}`;
+    document.getElementById('auctionLink').href = `auction.html?artistId=${selectedArtistId}`;
+});
 
 // Menu Toggle
 const menuIcon = document.getElementById('menuIcon');
